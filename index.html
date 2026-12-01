@@ -23,7 +23,7 @@ label{font-size:13px;font-weight:700;color:#6b21a8}
 <div class="flex justify-between items-start">
 <div>
 <p id="saudacao" class="text-lg font-bold">Boa tarde, Carol!</p>
-<p class="text-xs opacity-80">Terca-feira, 1 de dezembro - Caraguatatuba</p>
+<p class="text-xs opacity-80">Caraguatatuba - Carol Beleza em Casa</p>
 </div>
 <div class="flex gap-2">
 <button onclick="exportar()" class="bg-white/20 w-10 h-10 rounded-full text-lg">💾</button>
@@ -40,7 +40,6 @@ label{font-size:13px;font-weight:700;color:#6b21a8}
 </header>
 
 <main class="p-4 max-w-xl mx-auto space-y-4">
-<!-- COPIADO DO AGENDA+ : CONFIGURAR ESPACO -->
 <div id="bannerConfig" class="card">
 <h2 class="font-black text-lg">Vamos preparar seu espaco?</h2>
 <p class="text-sm text-gray-600 mt-1">Defina seu espaco, sua rotina e seus servicos em poucos toques.</p>
@@ -48,30 +47,32 @@ label{font-size:13px;font-weight:700;color:#6b21a8}
 <button onclick="document.getElementById('bannerConfig').style.display='none'" class="block mt-2 text-purple-600 font-bold text-sm">Deixar para depois</button>
 </div>
 
-<!-- COPIADO DO AGENDA+ : RESUMO DE HOJE -->
 <section id="tab-home" class="tab active space-y-4">
 <div class="card">
 <h3 class="font-black">Resumo de hoje</h3>
 <div class="grid grid-cols-4 gap-2 mt-3 text-center">
 <div><div class="bg-purple-100 w-10 h-10 mx-auto rounded-full flex items-center justify-center text-lg">📅</div><p id="totalHoje" class="font-black mt-1">0</p><p class="text-[10px] text-gray-500 leading-tight">Agendamentos</p></div>
 <div><div class="bg-pink-100 w-10 h-10 mx-auto rounded-full flex items-center justify-center text-lg">👩</div><p id="totalClientesHoje" class="font-black mt-1">0</p><p class="text-[10px] text-gray-500 leading-tight">Clientes do dia</p></div>
-<div><div class="bg-green-100 w-10 h-10 mx-auto rounded-full flex items-center justify-center text-lg">$</div><p id="totalPago" class="font-black mt-1 text-[13px]">R$ 0</p><p class="text-[10px] text-gray-500 leading-tight">Servicos pagos</p></div>
+<div><div class="bg-green-100 w-10 h-10 mx-auto rounded-full flex items-center justify-center text-lg">$</div><p id="totalPago" class="font-black mt-1 text-[13px]">R$ 0</p><p class="text-[10px] text-gray-500 leading-tight">Recebido</p></div>
 <div><div class="bg-orange-100 w-10 h-10 mx-auto rounded-full flex items-center justify-center text-lg">⏳</div><p id="totalAReceber" class="font-black mt-1 text-[13px]">R$ 0</p><p class="text-[10px] text-gray-500 leading-tight">A receber</p></div>
 </div>
+<p id="resumoSinal" class="text-xs text-center mt-2 text-purple-700 font-bold"></p>
 </div>
 
 <div class="card">
 <div class="flex justify-between"><h3 class="font-black">Atendimentos de hoje</h3><button onclick="showTab('agenda')" class="text-purple-600 font-bold text-sm">Ver todos</button></div>
 <div id="listaHoje" class="mt-3 space-y-3"></div>
-<button onclick="showTab('novo')" class="mt-3 bg-purple-600 text-white px-4 py-2.5 rounded-full font-bold text-sm">+ Criar agendamento</button>
+<div class="flex gap-2 mt-3">
+<button onclick="showTab('novo')" class="flex-1 bg-purple-600 text-white px-4 py-2.5 rounded-full font-bold text-sm">+ Criar agendamento</button>
+<button onclick="showTab('novo')" class="bg-gray-200 px-4 py-2.5 rounded-full font-bold text-sm">🧹 Limpar</button>
+</div>
 </div>
 
-<!-- COPIADO DO AGENDA+ : ATALHOS -->
 <div class="card">
 <h3 class="font-black">Atalhos de gerenciamento</h3>
 <button onclick="showTab('servicos')" class="w-full flex justify-between items-center py-3 border-b"><span>💅 Servicos <span class="text-xs text-gray-500 block">Gerenciar servicos</span></span><span>›</span></button>
 <button onclick="showTab('clientes')" class="w-full flex justify-between items-center py-3 border-b"><span>👩 Clientes <span class="text-xs text-gray-500 block">Ver todos os clientes</span></span><span>›</span></button>
-<button onclick="showTab('financeiro')" class="w-full flex justify-between items-center py-3"><span>💰 Financeiro <span class="text-xs text-gray-500 block">Ver recebidos e a receber</span></span><span>›</span></button>
+<button onclick="showTab('financeiro')" class="w-full flex justify-between items-center py-3"><span>💰 Financeiro <span class="text-xs text-gray-500 block">Ver recebidos, sinal e a receber</span></span><span>›</span></button>
 </div>
 
 <div class="card"><h3 class="font-black">📋 Proximos</h3><div id="listaProximos" class="mt-3 space-y-3"></div></div>
@@ -80,18 +81,21 @@ label{font-size:13px;font-weight:700;color:#6b21a8}
 <section id="tab-novo" class="tab card space-y-3">
 <h2 class="font-black text-xl text-purple-700">Novo Agendamento</h2>
 <label>Cliente</label><input id="f-cliente" placeholder="Ex: Ana Souza">
-<label>WhatsApp</label><input id="f-zap" placeholder="(12) 9xxxx-xxxx">
+<label>WhatsApp da Cliente</label><input id="f-zap" placeholder="(12) 9xxxx-xxxx">
 <label>Servico</label><select id="f-servico" onchange="preencherPreco()"></select>
 <label>Data</label><input id="f-data" type="date">
 <label>Hora</label><input id="f-hora" type="time">
 <label>Tipo</label><select id="f-tipo"><option>Em casa - Dia a dia</option><option>Evento</option><option>Casamento</option><option>Aniversario</option><option>Formatura</option><option>Festa</option></select>
 <label>Endereco</label><input id="f-end" placeholder="Rua, bairro, Caraguatatuba">
-<label>Valor R$</label><input id="f-valor" type="number" placeholder="120">
+<label>Valor Total R$</label><input id="f-valor" type="number" placeholder="120" oninput="calcularResto()">
+<label>💰 Sinal para reservar R$ - quanto a cliente já mandou?</label><input id="f-sinal" type="number" placeholder="0 - se ainda nao mandou, deixa 0" oninput="calcularResto()">
+<div id="boxResto" class="bg-purple-50 p-3 rounded-xl text-sm font-bold text-purple-800">Falta receber: R$ 0</div>
 <label>Duracao (min)</label><input id="f-duracao" type="number" placeholder="60">
-<label>Status do pagamento</label><select id="f-status"><option value="A receber">⏳ A receber</option><option value="Pago">✅ Pago</option></select>
-<label>Pagamento</label><select id="f-pag"><option>Pix</option><option>Dinheiro</option><option>Cartao</option></select>
+<label>Status do pagamento</label><select id="f-status"><option value="A receber">⏳ A receber - sem sinal ainda</option><option value="Sinal">💰 Sinal recebido - horario reservado</option><option value="Pago">✅ Pago total</option></select>
+<label>Pagamento do Sinal / Resto</label><select id="f-pag"><option>Pix</option><option>Dinheiro</option><option>Cartao</option></select>
 <label>Observacoes</label><textarea id="f-obs" placeholder="Alergia, preferencias..."></textarea>
 <button onclick="salvar()" class="btn bg-purple-600 text-white">SALVAR AGENDAMENTO 💖</button>
+<button onclick="limparFormulario()" class="btn bg-gray-200 text-gray-700">🧹 LIMPAR FORMULARIO</button>
 </section>
 
 <section id="tab-servicos" class="tab space-y-3">
@@ -105,7 +109,7 @@ label{font-size:13px;font-weight:700;color:#6b21a8}
 
 <section id="tab-agenda" class="tab space-y-3"><div class="card"><label>Filtrar por data</label><input id="filtroData" type="date" onchange="render()"><div id="listaAgenda" class="mt-3 space-y-3"></div></div></section>
 <section id="tab-clientes" class="tab card"><h2 class="font-black text-xl text-purple-700">Clientes</h2><input id="busca" placeholder="Buscar cliente..." oninput="render()"><div id="listaClientes" class="mt-3 space-y-3"></div></section>
-<section id="tab-financeiro" class="tab card"><h2 class="font-black text-xl text-purple-700">Financeiro</h2><p class="mt-3">Recebido: <b id="recebido">R$ 0</b> | A receber: <b id="aReceberFin" class="text-orange-600">R$ 0</b></p><div id="listaFinanceiro" class="mt-3 space-y-2"></div></section>
+<section id="tab-financeiro" class="tab card"><h2 class="font-black text-xl text-purple-700">Financeiro</h2><p class="mt-3">Recebido: <b id="recebido">R$ 0</b><br>Sinal recebido: <b id="sinalFin" class="text-purple-600">R$ 0</b><br>A receber: <b id="aReceberFin" class="text-orange-600">R$ 0</b></p><div id="listaFinanceiro" class="mt-3 space-y-2"></div></section>
 <section id="tab-mais" class="tab card space-y-3"><h2 class="font-black text-xl">Mais</h2><button onclick="exportar()" class="btn bg-green-500 text-white">💾 Fazer Backup</button><button onclick="instalarApp()" class="btn bg-purple-600 text-white">📲 Instalar App</button></section>
 </main>
 
@@ -135,7 +139,33 @@ function showTab(id){
   for(var i=0;i<tabs.length;i++){ tabs[i].classList.remove('active'); }
   document.getElementById('tab-'+id).classList.add('active');
   document.getElementById('menu').classList.add('hidden');
+  if(id == 'novo'){ limparFormulario(); }
   window.scrollTo(0,0); render();
+}
+function limparFormulario(){
+  document.getElementById('f-cliente').value = '';
+  document.getElementById('f-zap').value = '';
+  document.getElementById('f-data').value = '';
+  document.getElementById('f-hora').value = '';
+  document.getElementById('f-end').value = '';
+  document.getElementById('f-obs').value = '';
+  document.getElementById('f-sinal').value = '';
+  document.getElementById('f-status').value = 'A receber';
+  document.getElementById('f-pag').value = 'Pix';
+  document.getElementById('f-tipo').value = 'Em casa - Dia a dia';
+  atualizarSelectServicos();
+  calcularResto();
+}
+function calcularResto(){
+  var total = Number(document.getElementById('f-valor').value || 0);
+  var sinal = Number(document.getElementById('f-sinal').value || 0);
+  var resto = total - sinal;
+  if(resto < 0){ resto = 0; }
+  document.getElementById('boxResto').innerText = 'Falta receber: R$ ' + resto + '  (Total R$ ' + total + ' - Sinal R$ ' + sinal + ')';
+  var sel = document.getElementById('f-status');
+  if(sinal > 0 && sinal < total){ sel.value = 'Sinal'; }
+  if(sinal >= total && total > 0){ sel.value = 'Pago'; }
+  if(sinal == 0){ sel.value = 'A receber'; }
 }
 function atualizarSelectServicos(){
   var s = document.getElementById('f-servico');
@@ -145,7 +175,7 @@ function atualizarSelectServicos(){
 }
 function preencherPreco(){
   var i = document.getElementById('f-servico').value;
-  if(servicos[i]){ document.getElementById('f-valor').value = servicos[i].preco; document.getElementById('f-duracao').value = servicos[i].duracao; }
+  if(servicos[i]){ document.getElementById('f-valor').value = servicos[i].preco; document.getElementById('f-duracao').value = servicos[i].duracao; calcularResto(); }
 }
 function salvarServico(){
   var n = document.getElementById('s-nome').value;
@@ -170,6 +200,7 @@ function salvar(){
   a.tipo = document.getElementById('f-tipo').value;
   a.end = document.getElementById('f-end').value;
   a.valor = Number(document.getElementById('f-valor').value || 0);
+  a.sinal = Number(document.getElementById('f-sinal').value || 0);
   a.duracao = Number(document.getElementById('f-duracao').value || 60);
   a.pag = document.getElementById('f-pag').value;
   a.status = document.getElementById('f-status').value;
@@ -178,19 +209,51 @@ function salvar(){
   dados.push(a);
   localStorage.setItem('carol_v1', JSON.stringify(dados));
   render(); showTab('home'); alert('Salvo!');
-  var msg = 'Oi ' + a.cliente + '! Seu agendamento com a Carol Beleza em Casa esta confirmado para ' + a.data + ' as ' + a.hora + ' - ' + a.servico + ' - ' + a.tipo + ' - Valor R$ ' + a.valor + ' - ' + a.status + ' via ' + a.pag;
-  window.open('https://wa.me/5512978500117?text=' + encodeURIComponent(msg), '_blank');
+  var zapCliente = a.zap ? a.zap.replace(/\D/g,'') : '';
+  var resto = a.valor - a.sinal;
+  if(resto < 0){ resto = 0; }
+  if(zapCliente.length >= 10){
+    if(zapCliente.length == 11){ zapCliente = '55' + zapCliente; }
+    if(zapCliente.length == 10){ zapCliente = '5512' + zapCliente; }
+    var msgCliente = '';
+    if(a.sinal > 0 && resto > 0){ msgCliente = 'Oi ' + a.cliente + '! Aqui e a Carol Beleza em Casa! Seu horario esta RESERVADO para ' + a.data + ' as ' + a.hora + ' - ' + a.servico + ' - Total R$ ' + a.valor + ' - Sinal recebido R$ ' + a.sinal + ' via ' + a.pag + ' - Falta R$ ' + resto + ' no dia! Obrigada!'; }
+    else if(a.sinal >= a.valor && a.valor > 0){ msgCliente = 'Oi ' + a.cliente + '! Aqui e a Carol Beleza em Casa! Seu horario esta CONFIRMADO e PAGO para ' + a.data + ' as ' + a.hora + ' - ' + a.servico + ' - R$ ' + a.valor + '! Obrigada!'; }
+    else { msgCliente = 'Oi ' + a.cliente + '! Aqui e a Carol Beleza em Casa! Seu agendamento esta confirmado para ' + a.data + ' as ' + a.hora + ' - ' + a.servico + ' - Valor R$ ' + a.valor + ' - Para reservar seu horario, o sinal e de R$ ' + Math.round(a.valor/2) + ' via Pix. Me confirma aqui?'; }
+    window.open('https://wa.me/' + zapCliente + '?text=' + encodeURIComponent(msgCliente), '_blank');
+  }
 }
 function itemHTML(a){
   var zapLimpo = a.zap ? a.zap.replace(/\D/g,'') : '';
-  var badge = (a.status == 'Pago') ? '<span class="bg-green-100 text-green-700 text-[11px] px-2 py-1 rounded-full font-bold">✅ Pago</span>' : '<span class="bg-orange-100 text-orange-700 text-[11px] px-2 py-1 rounded-full font-bold">⏳ A receber</span>';
-  var html = '<div class="bg-purple-50 p-3 rounded-2xl"><div class="flex justify-between"><b>' + a.hora + ' - ' + a.cliente + '</b>' + badge + '</div><span class="text-sm">' + a.servico + ' - ' + a.tipo + '</span><br><span class="text-xs text-gray-600">' + a.data + ' - R$ ' + a.valor + ' - ' + a.pag + '</span><br><div class="flex gap-2 mt-2"><a href="https://wa.me/55' + zapLimpo + '?text=' + encodeURIComponent('Oi ' + a.cliente + '! Confirmando seu horario dia ' + a.data + ' as ' + a.hora) + '" target="_blank" class="flex-1 text-center bg-green-500 text-white py-2 rounded-xl text-sm font-bold">WhatsApp</a><button onclick="marcarPago(' + a.id + ')" class="bg-green-100 px-3 rounded-xl text-sm font-bold">Recebido ✅</button><button onclick="excluir(' + a.id + ')" class="bg-red-100 text-red-600 px-3 rounded-xl">Excluir</button></div></div>';
+  var zapLink = zapLimpo;
+  if(zapLimpo.length == 11){ zapLink = '55' + zapLimpo; }
+  var sinal = Number(a.sinal || 0);
+  var resto = (a.valor || 0) - sinal;
+  if(resto < 0){ resto = 0; }
+  var badge = '';
+  if(a.status == 'Pago'){ badge = '<span class="bg-green-100 text-green-700 text-[11px] px-2 py-1 rounded-full font-bold">Pago total</span>'; }
+  else if(a.status == 'Sinal'){ badge = '<span class="bg-purple-100 text-purple-700 text-[11px] px-2 py-1 rounded-full font-bold">Sinal R$ ' + sinal + ' - Falta R$ ' + resto + '</span>'; }
+  else { badge = '<span class="bg-orange-100 text-orange-700 text-[11px] px-2 py-1 rounded-full font-bold">A receber R$ ' + a.valor + '</span>'; }
+  var botoes = '';
+  if(a.status != 'Pago'){
+    botoes = '<div class="flex gap-2 mt-2"><button onclick="receberSinal(' + a.id + ')" class="flex-1 bg-purple-500 text-white py-2 rounded-xl text-sm font-bold">Sinal recebido</button><button onclick="receberResto(' + a.id + ')" class="flex-1 bg-green-500 text-white py-2 rounded-xl text-sm font-bold">Receber Resto R$ ' + resto + '</button></div>';
+  }
+  var html = '<div class="bg-purple-50 p-3 rounded-2xl"><div class="flex justify-between"><b>' + a.hora + ' - ' + a.cliente + '</b>' + badge + '</div><span class="text-sm">' + a.servico + ' - ' + a.tipo + '</span><br><span class="text-xs text-gray-600">' + a.data + ' - Total R$ ' + a.valor + ' - Sinal R$ ' + sinal + ' - Falta R$ ' + resto + ' - ' + a.pag + '</span><br>' + botoes + '<div class="flex gap-2 mt-2"><a href="https://wa.me/' + zapLink + '?text=' + encodeURIComponent('Oi ' + a.cliente + '! Confirmando seu horario dia ' + a.data + ' as ' + a.hora + ' - Total R$ ' + a.valor + ' - Sinal R$ ' + sinal + ' - Falta R$ ' + resto) + '" target="_blank" class="flex-1 text-center bg-green-500 text-white py-2 rounded-xl text-sm font-bold">WhatsApp</a><button onclick="excluir(' + a.id + ')" class="bg-red-100 text-red-600 px-3 rounded-xl">Excluir</button></div></div>';
   return html;
 }
-function marcarPago(id){
-  for(var i=0;i<dados.length;i++){ if(dados[i].id == id){ dados[i].status = 'Pago'; } }
+function receberSinal(id){
+  var v = prompt('Quanto a cliente mandou de sinal? Ex: 50');
+  if(v === null){ return; }
+  var valorSinal = Number(v || 0);
+  for(var i=0;i<dados.length;i++){ if(dados[i].id == id){ dados[i].sinal = valorSinal; if(valorSinal >= dados[i].valor){ dados[i].status = 'Pago'; } else if(valorSinal > 0){ dados[i].status = 'Sinal'; } else { dados[i].status = 'A receber'; } } }
   localStorage.setItem('carol_v1', JSON.stringify(dados)); render();
+  alert('Sinal registrado! Horario reservado!');
 }
+function receberResto(id){
+  for(var i=0;i<dados.length;i++){ if(dados[i].id == id){ dados[i].sinal = dados[i].valor; dados[i].status = 'Pago'; } }
+  localStorage.setItem('carol_v1', JSON.stringify(dados)); render();
+  alert('Pagamento finalizado! Recebido o resto!');
+}
+function marcarPago(id){ receberResto(id); }
 function render(){
   saudacaoHora();
   atualizarSelectServicos();
@@ -202,10 +265,18 @@ function render(){
   var clientesHoje = {};
   for(var i=0;i<hj.length;i++){ clientesHoje[hj[i].cliente] = true; }
   document.getElementById('totalClientesHoje').innerText = Object.keys(clientesHoje).length;
-  var pagoHoje = 0, receberHoje = 0;
-  for(var i=0;i<hj.length;i++){ if(hj[i].status == 'Pago'){ pagoHoje += hj[i].valor; } else { receberHoje += hj[i].valor; } }
+  var pagoHoje = 0, receberHoje = 0, sinalHoje = 0;
+  for(var i=0;i<hj.length;i++){
+    var s = Number(hj[i].sinal || 0);
+    var r = (hj[i].valor || 0) - s;
+    if(r < 0){ r = 0; }
+    if(hj[i].status == 'Pago'){ pagoHoje += hj[i].valor; }
+    else if(hj[i].status == 'Sinal'){ sinalHoje += s; receberHoje += r; }
+    else { receberHoje += hj[i].valor; }
+  }
   document.getElementById('totalPago').innerText = 'R$ ' + pagoHoje;
   document.getElementById('totalAReceber').innerText = 'R$ ' + receberHoje;
+  document.getElementById('resumoSinal').innerText = sinalHoje > 0 ? 'Sinal ja recebido hoje: R$ ' + sinalHoje : '';
   var htmlHoje = '';
   for(var i=0;i<hj.length;i++){ htmlHoje += itemHTML(hj[i]); }
   document.getElementById('listaHoje').innerHTML = htmlHoje || '<p class="text-sm text-gray-500">Nenhum atendimento hoje</p>';
@@ -221,9 +292,18 @@ function render(){
   var vistos = {}; var htmlCli = '';
   for(var i=0;i<dados.length;i++){ var c = dados[i]; if(!vistos[c.cliente] && c.cliente.toLowerCase().indexOf(busca) !== -1){ vistos[c.cliente] = true; htmlCli += '<div class="bg-purple-50 p-3 rounded-2xl"><b>' + c.cliente + '</b><br><span class="text-sm">' + c.zap + ' - ' + c.servico + ' - ' + c.data + '</span></div>'; } }
   document.getElementById('listaClientes').innerHTML = htmlCli || 'Nenhuma cliente ainda.';
-  var totalGeralPago = 0, totalGeralReceber = 0, htmlFin = '';
-  for(var i=0;i<dados.length;i++){ if(dados[i].status == 'Pago'){ totalGeralPago += dados[i].valor; } else { totalGeralReceber += dados[i].valor; } htmlFin += '<div class="flex justify-between text-sm border-b py-2"><span>' + dados[i].data + ' - ' + dados[i].cliente + ' - ' + dados[i].servico + ' - ' + (dados[i].status || 'A receber') + '</span><b>R$ ' + dados[i].valor + '</b></div>'; }
+  var totalGeralPago = 0, totalGeralSinal = 0, totalGeralReceber = 0, htmlFin = '';
+  for(var i=0;i<dados.length;i++){
+    var s2 = Number(dados[i].sinal || 0);
+    var r2 = (dados[i].valor || 0) - s2;
+    if(r2 < 0){ r2 = 0; }
+    if(dados[i].status == 'Pago'){ totalGeralPago += dados[i].valor; }
+    else if(dados[i].status == 'Sinal'){ totalGeralSinal += s2; totalGeralReceber += r2; }
+    else { totalGeralReceber += dados[i].valor; }
+    htmlFin += '<div class="flex justify-between text-sm border-b py-2"><span>' + dados[i].data + ' - ' + dados[i].cliente + ' - ' + dados[i].servico + ' - ' + (dados[i].status || 'A receber') + ' - Sinal R$ ' + s2 + '</span><b>R$ ' + dados[i].valor + '</b></div>';
+  }
   document.getElementById('recebido').innerText = 'R$ ' + totalGeralPago;
+  document.getElementById('sinalFin').innerText = 'R$ ' + totalGeralSinal;
   document.getElementById('aReceberFin').innerText = 'R$ ' + totalGeralReceber;
   document.getElementById('listaFinanceiro').innerHTML = htmlFin;
   var htmlServ = '';
