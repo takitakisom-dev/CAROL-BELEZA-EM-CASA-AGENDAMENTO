@@ -22,7 +22,7 @@ label{font-size:13px;font-weight:700;color:#831843}
 <div class="flex justify-between items-start">
 <div>
 <h1 class="text-2xl font-black leading-none">Carol Beleza 💖<br><span class="text-sm font-bold">em Casa - Eu vou até você!</span></h1>
-<p class="text-xs mt-2 opacity-90">Caraguatatuba • WhatsApp (12) 97850-0117</p>
+<p class="text-xs mt-2 opacity-90">Caraguatatuba - WhatsApp (12) 97850-0117</p>
 </div>
 <button onclick="document.getElementById('menu').classList.toggle('hidden')" class="bg-white/20 text-2xl px-3 py-1 rounded-2xl">☰</button>
 </div>
@@ -32,8 +32,8 @@ label{font-size:13px;font-weight:700;color:#831843}
 <label class="block bg-blue-100 p-3 rounded-xl font-bold cursor-pointer">📥 RESTAURAR BACKUP - Importar<input type="file" accept=".json" onchange="importar(event)" class="hidden"></label>
 <button onclick="showTab('clientes')" class="w-full text-left bg-purple-100 p-3 rounded-xl font-bold">👩 VER CLIENTES</button>
 <button onclick="showTab('servicos')" class="w-full text-left bg-yellow-100 p-3 rounded-xl font-bold">💅 GERENCIAR SERVIÇOS</button>
-<button onclick="if(confirm('Tem certeza? Isso apaga TUDO! Faça backup antes!')){localStorage.clear();location.reload()}" class="w-full text-left bg-red-100 text-red-600 p-3 rounded-xl font-bold">🧹 LIMPAR TUDO</button>
-<p class="text-[11px] text-center text-gray-500">Faça backup toda semana!</p>
+<button onclick="if(confirm('Tem certeza? Isso apaga TUDO! Faca backup antes!')){localStorage.clear();location.reload()}" class="w-full text-left bg-red-100 text-red-600 p-3 rounded-xl font-bold">🧹 LIMPAR TUDO</button>
+<p class="text-[11px] text-center text-gray-500">Faca backup toda semana!</p>
 </div>
 </header>
 
@@ -41,38 +41,38 @@ label{font-size:13px;font-weight:700;color:#831843}
 <section id="tab-home" class="tab active space-y-4">
 <div class="grid grid-cols-2 gap-3">
 <div class="card"><p class="text-xs text-gray-500">HOJE</p><p id="totalHoje" class="text-2xl font-black text-pink-600">0</p></div>
-<div class="card"><p class="text-xs text-gray-500">RECEBIDO NO MÊS</p><p id="totalMes" class="text-2xl font-black text-green-600">R$ 0</p></div>
+<div class="card"><p class="text-xs text-gray-500">RECEBIDO NO MES</p><p id="totalMes" class="text-2xl font-black text-green-600">R$ 0</p></div>
 </div>
 <button onclick="showTab('novo')" class="btn bg-green-500 text-white text-lg">+ NOVO AGENDAMENTO</button>
 <div class="card"><h2 class="font-black text-pink-700">📅 Agenda de Hoje</h2><div id="listaHoje" class="mt-3 space-y-3"></div></div>
-<div class="card"><h2 class="font-black text-pink-700">📋 Próximos</h2><div id="listaProximos" class="mt-3 space-y-3"></div></div>
+<div class="card"><h2 class="font-black text-pink-700">📋 Proximos</h2><div id="listaProximos" class="mt-3 space-y-3"></div></div>
 </section>
 
 <section id="tab-novo" class="tab card space-y-3">
 <h2 class="font-black text-xl text-pink-700">Novo Agendamento</h2>
 <label>Cliente</label><input id="f-cliente" placeholder="Ex: Ana Souza">
 <label>WhatsApp</label><input id="f-zap" placeholder="(12) 9xxxx-xxxx">
-<label>Serviço</label><select id="f-servico" onchange="preencherPreco()"></select>
+<label>Servico</label><select id="f-servico" onchange="preencherPreco()"></select>
 <label>Data</label><input id="f-data" type="date">
 <label>Hora</label><input id="f-hora" type="time">
-<label>Tipo de Atendimento</label><select id="f-tipo"><option>Em casa - Dia a dia</option><option>Evento</option><option>Casamento</option><option>Aniversário</option><option>Formatura</option><option>Festa</option></select>
-<label>Endereço</label><input id="f-end" placeholder="Rua, bairro, Caraguatatuba">
+<label>Tipo de Atendimento</label><select id="f-tipo"><option>Em casa - Dia a dia</option><option>Evento</option><option>Casamento</option><option>Aniversario</option><option>Formatura</option><option>Festa</option></select>
+<label>Endereco</label><input id="f-end" placeholder="Rua, bairro, Caraguatatuba">
 <label>Valor R$</label><input id="f-valor" type="number" placeholder="120">
-<label>Duração (min)</label><input id="f-duracao" type="number" placeholder="60">
-<label>Pagamento</label><select id="f-pag"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select>
-<label>Observações</label><textarea id="f-obs" placeholder="Alergia, preferências..."></textarea>
+<label>Duracao (min)</label><input id="f-duracao" type="number" placeholder="60">
+<label>Pagamento</label><select id="f-pag"><option>Pix</option><option>Dinheiro</option><option>Cartao</option></select>
+<label>Observacoes</label><textarea id="f-obs" placeholder="Alergia, preferencias..."></textarea>
 <button onclick="salvar()" class="btn bg-pink-500 text-white">SALVAR AGENDAMENTO 💖</button>
 </section>
 
 <section id="tab-servicos" class="tab space-y-3">
 <div class="card space-y-3">
-<h2 class="font-black text-xl text-pink-700">💅 Serviços</h2>
-<label>Nome do Serviço</label><input id="s-nome" placeholder="Ex: Depilação Perna Completa">
-<label>Preço R$</label><input id="s-preco" type="number" placeholder="120">
-<label>Duração (min)</label><input id="s-duracao" type="number" placeholder="60">
-<button onclick="salvarServico()" class="btn bg-pink-500 text-white">+ CADASTRAR SERVIÇO</button>
+<h2 class="font-black text-xl text-pink-700">💅 Servicos</h2>
+<label>Nome do Servico</label><input id="s-nome" placeholder="Ex: Depilacao Perna Completa">
+<label>Preco R$</label><input id="s-preco" type="number" placeholder="120">
+<label>Duracao (min)</label><input id="s-duracao" type="number" placeholder="60">
+<button onclick="salvarServico()" class="btn bg-pink-500 text-white">+ CADASTRAR SERVICO</button>
 </div>
-<div class="card"><h3 class="font-bold text-pink-700">Serviços Cadastrados</h3><div id="listaServicos" class="mt-3 space-y-2"></div></div>
+<div class="card"><h3 class="font-bold text-pink-700">Servicos Cadastrados</h3><div id="listaServicos" class="mt-3 space-y-2"></div></div>
 </section>
 
 <section id="tab-agenda" class="tab space-y-3">
@@ -81,7 +81,7 @@ label{font-size:13px;font-weight:700;color:#831843}
 
 <section id="tab-clientes" class="tab card">
 <h2 class="font-black text-xl text-pink-700">Clientes</h2>
-<input id="busca" placeholder="🔍 Buscar cliente..." oninput="render()">
+<input id="busca" placeholder="Buscar cliente..." oninput="render()">
 <div id="listaClientes" class="mt-3 space-y-3"></div>
 </section>
 
@@ -92,14 +92,13 @@ label{font-size:13px;font-weight:700;color:#831843}
 </section>
 </main>
 
-<!-- MODAL DO BACKUP / INSTALAR -->
 <div id="modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
 <div class="bg-white rounded-3xl p-5 w-full max-w-md max-h-[90vh] overflow-auto">
 <h2 id="modalTitulo" class="font-black text-lg text-pink-700">Backup</h2>
 <p id="modalTexto" class="text-sm mt-2 whitespace-pre-line"></p>
 <textarea id="modalArea" class="hidden mt-3 h-40 text-xs"></textarea>
 <div class="flex gap-2 mt-4">
-<button onclick="copiarBackup()" class="flex-1 bg-green-500 text-white p-3 rounded-xl font-bold">📋 COPIAR</button>
+<button onclick="copiarBackup()" class="flex-1 bg-green-500 text-white p-3 rounded-xl font-bold">COPIAR</button>
 <button onclick="mandarZapBackup()" class="flex-1 bg-green-600 text-white p-3 rounded-xl font-bold">WhatsApp</button>
 <button onclick="fecharModal()" class="bg-gray-200 px-4 rounded-xl font-bold">Fechar</button>
 </div>
@@ -107,66 +106,202 @@ label{font-size:13px;font-weight:700;color:#831843}
 </div>
 
 <nav class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-2 max-w-xl mx-auto">
-<button onclick="showTab('home')" class="navbtn active px-2 py-2 rounded-xl text-xs font-bold">🏠 Início</button>
+<button onclick="showTab('home')" class="navbtn active px-2 py-2 rounded-xl text-xs font-bold">🏠 Inicio</button>
 <button onclick="showTab('agenda')" class="navbtn px-2 py-2 rounded-xl text-xs font-bold">📅 Agenda</button>
 <button onclick="showTab('novo')" class="navbtn px-2 py-2 rounded-xl text-xs font-bold">➕ Novo</button>
-<button onclick="showTab('servicos')" class="navbtn px-2 py-2 rounded-xl text-xs font-bold">💅 Serviços</button>
+<button onclick="showTab('servicos')" class="navbtn px-2 py-2 rounded-xl text-xs font-bold">💅 Servicos</button>
 <button onclick="showTab('clientes')" class="navbtn px-2 py-2 rounded-xl text-xs font-bold">👩 Clientes</button>
 <button onclick="showTab('financeiro')" class="navbtn px-2 py-2 rounded-xl text-xs font-bold">💰 Financeiro</button>
 </nav>
 
 <script>
-let dados = JSON.parse(localStorage.getItem('carol_v1')||'[]');
-let servicos = JSON.parse(localStorage.getItem('carol_servicos')||JSON.stringify([{nome:'Depilação a Cera',preco:120,duracao:60},{nome:'Massagem Relaxante',preco:150,duracao:60},{nome:'Manicure Simples',preco:50,duracao:60}]));
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt = e; });
+var dados = JSON.parse(localStorage.getItem('carol_v1') || '[]');
+var servicos = JSON.parse(localStorage.getItem('carol_servicos') || '[{"nome":"Depilacao a Cera","preco":120,"duracao":60},{"nome":"Massagem Relaxante","preco":150,"duracao":60},{"nome":"Manicure Simples","preco":50,"duracao":60}]');
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; });
 
-function showTab(id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');document.getElementById('menu').classList.add('hidden');window.scrollTo(0,0);render()}
-function atualizarSelectServicos(){let s=document.getElementById('f-servico');s.innerHTML=servicos.map((x,i)=>`<option value="${i}">${x.nome} - R$ ${x.preco}</option>`).join('');preencherPreco()}
-function preencherPreco(){let i=document.getElementById('f-servico').value;if(servicos[i]){document.getElementById('f-valor').value=servicos[i].preco;document.getElementById('f-duracao').value=servicos[i].duracao}}
-function salvarServico(){let n=document.getElementById('s-nome').value;let p=Number(document.getElementById('s-preco').value);let d=Number(document.getElementById('s-duracao').value||60);if(!n||!p){alert('Preencha nome e preço!');return}servicos.push({nome:n,preco:p,duracao:d});localStorage.setItem('carol_servicos',JSON.stringify(servicos));document.getElementById('s-nome').value='';document.getElementById('s-preco').value='';render();alert('Serviço cadastrado! 💖')}
-function excluirServico(i){if(confirm('Excluir esse serviço?')){servicos.splice(i,1);localStorage.setItem('carol_servicos',JSON.stringify(servicos));render()}}
+function showTab(id){
+  var tabs = document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){ tabs[i].classList.remove('active'); }
+  document.getElementById('tab-'+id).classList.add('active');
+  document.getElementById('menu').classList.add('hidden');
+  window.scrollTo(0,0);
+  render();
+}
+function atualizarSelectServicos(){
+  var s = document.getElementById('f-servico');
+  var html = '';
+  for(var i=0;i<servicos.length;i++){ html += '<option value="'+i+'">'+servicos[i].nome+' - R$ '+servicos[i].preco+'</option>'; }
+  s.innerHTML = html;
+  preencherPreco();
+}
+function preencherPreco(){
+  var i = document.getElementById('f-servico').value;
+  if(servicos[i]){
+    document.getElementById('f-valor').value = servicos[i].preco;
+    document.getElementById('f-duracao').value = servicos[i].duracao;
+  }
+}
+function salvarServico(){
+  var n = document.getElementById('s-nome').value;
+  var p = Number(document.getElementById('s-preco').value);
+  var d = Number(document.getElementById('s-duracao').value || 60);
+  if(!n || !p){ alert('Preencha nome e preco!'); return; }
+  servicos.push({nome:n, preco:p, duracao:d});
+  localStorage.setItem('carol_servicos', JSON.stringify(servicos));
+  document.getElementById('s-nome').value = '';
+  document.getElementById('s-preco').value = '';
+  render();
+  alert('Servico cadastrado!');
+}
+function excluirServico(i){
+  if(confirm('Excluir esse servico?')){
+    servicos.splice(i,1);
+    localStorage.setItem('carol_servicos', JSON.stringify(servicos));
+    render();
+  }
+}
 function salvar(){
-let idx=document.getElementById('f-servico').value;
-let a={id:Date.now(),cliente:document.getElementById('f-cliente').value,zap:document.getElementById('f-zap').value,servico:servicos[idx]?servicos[idx].nome:'',data:document.getElementById('f-data').value,[STRIPPED]
-if(!a.cliente||!a.data||!a.hora){alert('Preencha cliente, data e hora!');return}
-dados.push(a);localStorage.setItem('carol_v1',JSON.stringify(dados));render();showTab('home');alert('Salvo! 💖');
-let msg=`Oi ${a.cliente}! Seu agendamento com a Carol Beleza em Casa está confirmado para ${a.data} às ${a.hora} - ${a.servico} em ${a.tipo} no endereço ${a.end}. Valor R$ ${a.valor} - ${a.pag}. Qualquer coisa me chama aqui! 💖`;
-window.open('https://wa.me/5512978500117?text='+encodeURIComponent(msg),'_blank');
+  var idx = document.getElementById('f-servico').value;
+  var nomeServico = servicos[idx] ? servicos[idx].nome : '';
+  var a = {};
+  a.id = Date.now();
+  a.cliente = document.getElementById('f-cliente').value;
+  a.zap = document.getElementById('f-zap').value;
+  a.servico = nomeServico;
+  a.data = document.getElementById('f-data').value;
+  a.hora = document.getElementById('f-hora').value;
+  a.tipo = document.getElementById('f-tipo').value;
+  a.end = document.getElementById('f-end').value;
+  a.valor = Number(document.getElementById('f-valor').value || 0);
+  a.duracao = Number(document.getElementById('f-duracao').value || 60);
+  a.pag = document.getElementById('f-pag').value;
+  a.obs = document.getElementById('f-obs').value;
+  if(!a.cliente || !a.data || !a.hora){ alert('Preencha cliente, data e hora!'); return; }
+  dados.push(a);
+  localStorage.setItem('carol_v1', JSON.stringify(dados));
+  render();
+  showTab('home');
+  alert('Salvo!');
+  var msg = 'Oi ' + a.cliente + '! Seu agendamento com a Carol Beleza em Casa esta confirmado para ' + a.data + ' as ' + a.hora + ' - ' + a.servico + ' em ' + a.tipo + ' no endereco ' + a.end + '. Valor R$ ' + a.valor + ' - ' + a.pag + '. Qualquer coisa me chama aqui!';
+  window.open('https://wa.me/5512978500117?text=' + encodeURIComponent(msg), '_blank');
 }
-function itemHTML(a){return `<div class="bg-pink-50 p-3 rounded-2xl"><b>${a.hora} - ${a.cliente}</b><br><span class="text-sm">${a.servico} • ${a.tipo} • ${a.duracao}min</span><br><span class="text-xs text-gray-600">${a.data} • ${a.end||''} • R$ ${a.valor} • ${a.pag}</span><br><div class="flex gap-2 mt-2"><a href="https://wa.me/55${a.zap.replace(/\D/g,'')}?text=${encodeURIComponent('Oi '+a.cliente+'! Passando pra confirmar seu horário dia '+a.data+' às '+a.hora+' 💖')}" target="_blank" class="flex-1 text-center bg-green-500 text-white py-2 rounded-xl text-sm font-bold">WhatsApp</a><button onclick="excluir(${a.id})" class="bg-red-100 text-red-600 px-3 rounded-xl">Excluir</button></div></div>`}
+function itemHTML(a){
+  var zapLimpo = a.zap ? a.zap.replace(/\D/g,'') : '';
+  var linkZap = 'https://wa.me/55' + zapLimpo + '?text=' + encodeURIComponent('Oi ' + a.cliente + '! Passando pra confirmar seu horario dia ' + a.data + ' as ' + a.hora);
+  var html = '<div class="bg-pink-50 p-3 rounded-2xl"><b>' + a.hora + ' - ' + a.cliente + '</b><br><span class="text-sm">' + a.servico + ' - ' + a.tipo + ' - ' + a.duracao + 'min</span><br><span class="text-xs text-gray-600">' + a.data + ' - ' + (a.end || '') + ' - R$ ' + a.valor + ' - ' + a.pag + '</span><br><div class="flex gap-2 mt-2"><a href="' + linkZap + '" target="_blank" class="flex-1 text-center bg-green-500 text-white py-2 rounded-xl text-sm font-bold">WhatsApp</a><button onclick="excluir(' + a.id + ')" class="bg-red-100 text-red-600 px-3 rounded-xl">Excluir</button></div></div>';
+  return html;
+}
 function render(){
-atualizarSelectServicos();
-let hoje=new Date().toISOString().slice(0,10); if(!document.getElementById('filtroData').value) document.getElementById('filtroData').value=hoje;
-let hj=dados.filter(x=>x.data==hoje); document.getElementById('totalHoje').innerText=hj.length;
-let mes=dados.filter(x=>x.data.startsWith(hoje.slice(0,7))).reduce((s,x)=>s+x.valor,0); document.getElementById('totalMes').innerText='R$ '+mes;
-document.getElementById('listaHoje').innerHTML=hj.length?hj.map(itemHTML).join(''):'<p class="text-sm text-gray-500">Nenhum agendamento hoje. Bora agendar?</p>';
-let prox=[...dados].sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).slice(0,5); document.getElementById('listaProximos').innerHTML=prox.map(itemHTML).join('')||'Sem agendamentos';
-let f=document.getElementById('filtroData').value; let ag=dados.filter(x=>x.data==f); document.getElementById('listaAgenda').innerHTML=ag.length?ag.map(itemHTML).join(''):'Nenhum agendamento nesse dia.';
-let busca=(document.getElementById('busca').value||'').toLowerCase(); let clientes=[...new Map(dados.map(x=>[x.cliente,x])).values()].filter(x=>x.cliente.toLowerCase().includes(busca)); document.getElementById('listaClientes').innerHTML=clientes.map(c=>`<div class="bg-pink-50 p-3 rounded-2xl"><b>${c.cliente}</b><br><span class="text-sm">${c.zap} • Último: ${c.servico} • ${c.data}</span></div>`).join('')||'Nenhuma cliente ainda.';
-document.getElementById('recebido').innerText='R$ '+dados.reduce((s,x)=>s+x.valor,0);
-document.getElementById('listaFinanceiro').innerHTML=dados.map(x=>`<div class="flex justify-between text-sm border-b py-2"><span>${x.data} - ${x.cliente} - ${x.servico}</span><b>R$ ${x.valor}</b></div>`).join('');
-document.getElementById('listaServicos').innerHTML=servicos.map((s,i)=>`<div class="flex justify-between bg-pink-50 p-3 rounded-2xl"><span><b>${s.nome}</b><br><span class="text-sm">R$ ${s.preco} • ${s.duracao} min</span></span><button onclick="excluirServico(${i})" class="bg-red-100 text-red-600 px-3 rounded-xl">Excluir</button></div>`).join('');
+  atualizarSelectServicos();
+  var hoje = new Date().toISOString().slice(0,10);
+  if(!document.getElementById('filtroData').value){ document.getElementById('filtroData').value = hoje; }
+  var hj = [];
+  for(var i=0;i<dados.length;i++){ if(dados[i].data == hoje){ hj.push(dados[i]); } }
+  document.getElementById('totalHoje').innerText = hj.length;
+  var totalMes = 0;
+  for(var i=0;i<dados.length;i++){ if(dados[i].data && dados[i].data.indexOf(hoje.slice(0,7)) === 0){ totalMes += dados[i].valor; } }
+  document.getElementById('totalMes').innerText = 'R$ ' + totalMes;
+  var htmlHoje = '';
+  for(var i=0;i<hj.length;i++){ htmlHoje += itemHTML(hj[i]); }
+  document.getElementById('listaHoje').innerHTML = htmlHoje || '<p class="text-sm text-gray-500">Nenhum agendamento hoje. Bora agendar?</p>';
+  var ordenados = dados.slice().sort(function(a,b){ return (a.data + a.hora).localeCompare(b.data + b.hora); });
+  var htmlProx = '';
+  for(var i=0;i<Math.min(5, ordenados.length);i++){ htmlProx += itemHTML(ordenados[i]); }
+  document.getElementById('listaProximos').innerHTML = htmlProx || 'Sem agendamentos';
+  var f = document.getElementById('filtroData').value;
+  var htmlAg = '';
+  for(var i=0;i<dados.length;i++){ if(dados[i].data == f){ htmlAg += itemHTML(dados[i]); } }
+  document.getElementById('listaAgenda').innerHTML = htmlAg || 'Nenhum agendamento nesse dia.';
+  var busca = (document.getElementById('busca').value || '').toLowerCase();
+  var vistos = {};
+  var htmlCli = '';
+  for(var i=0;i<dados.length;i++){
+    var c = dados[i];
+    if(!vistos[c.cliente] && c.cliente.toLowerCase().indexOf(busca) !== -1){
+      vistos[c.cliente] = true;
+      htmlCli += '<div class="bg-pink-50 p-3 rounded-2xl"><b>' + c.cliente + '</b><br><span class="text-sm">' + c.zap + ' - Ultimo: ' + c.servico + ' - ' + c.data + '</span></div>';
+    }
+  }
+  document.getElementById('listaClientes').innerHTML = htmlCli || 'Nenhuma cliente ainda.';
+  var totalGeral = 0;
+  var htmlFin = '';
+  for(var i=0;i<dados.length;i++){ totalGeral += dados[i].valor; htmlFin += '<div class="flex justify-between text-sm border-b py-2"><span>' + dados[i].data + ' - ' + dados[i].cliente + ' - ' + dados[i].servico + '</span><b>R$ ' + dados[i].valor + '</b></div>'; }
+  document.getElementById('recebido').innerText = 'R$ ' + totalGeral;
+  document.getElementById('listaFinanceiro').innerHTML = htmlFin;
+  var htmlServ = '';
+  for(var i=0;i<servicos.length;i++){ htmlServ += '<div class="flex justify-between bg-pink-50 p-3 rounded-2xl"><span><b>' + servicos[i].nome + '</b><br><span class="text-sm">R$ ' + servicos[i].preco + ' - ' + servicos[i].duracao + ' min</span></span><button onclick="excluirServico(' + i + ')" class="bg-red-100 text-red-600 px-3 rounded-xl">Excluir</button></div>'; }
+  document.getElementById('listaServicos').innerHTML = htmlServ;
 }
-function excluir(id){if(confirm('Excluir esse agendamento?')){dados=dados.filter(x=>x.id!=id);localStorage.setItem('carol_v1',JSON.stringify(dados));render()}}
-
-// --- NOVO INSTALAR E BACKUP QUE FUNCIONA SEMPRE ---
-function abrirModal(titulo, texto, mostrarArea){ document.getElementById('modalTitulo').innerText=titulo; document.getElementById('modalTexto').innerText=texto; document.getElementById('modalArea').classList.toggle('hidden', !mostrarArea); document.getElementById('modal').classList.remove('hidden'); document.getElementById('menu').classList.add('hidden'); }
+function excluir(id){
+  if(confirm('Excluir esse agendamento?')){
+    var novo = [];
+    for(var i=0;i<dados.length;i++){ if(dados[i].id != id){ novo.push(dados[i]); } }
+    dados = novo;
+    localStorage.setItem('carol_v1', JSON.stringify(dados));
+    render();
+  }
+}
+function abrirModal(titulo, texto, mostrarArea){
+  document.getElementById('modalTitulo').innerText = titulo;
+  document.getElementById('modalTexto').innerText = texto;
+  if(mostrarArea){ document.getElementById('modalArea').classList.remove('hidden'); } else { document.getElementById('modalArea').classList.add('hidden'); }
+  document.getElementById('modal').classList.remove('hidden');
+  document.getElementById('menu').classList.add('hidden');
+}
 function fecharModal(){ document.getElementById('modal').classList.add('hidden'); }
 function instalarApp(){
-  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); return; }
-  abrirModal('📲 INSTALAR APP', 'Faz assim, é 10 segundos:\n\n1. Toca nos 3 pontinhos lá em cima do Chrome\n2. Toca em ADICIONAR À TELA INICIAL\n3. Toca em INSTALAR / ADICIONAR\n\nPronto! Vai aparecer o ícone rosa da Carol na sua tela inicial, igual um app de verdade! 💖', false);
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; });
+    return;
+  }
+  abrirModal('INSTALAR APP', 'Faz assim, e 10 segundos:\n\n1. Toca nos 3 pontinhos la em cima do Chrome\n2. Toca em ADICIONAR A TELA INICIAL\n3. Toca em INSTALAR / ADICIONAR\n\nPronto! Vai aparecer o icone rosa da Carol na sua tela inicial!', false);
 }
 function exportar(){
-  let texto = JSON.stringify({agendamentos:dados, servicos:servicos});
+  var texto = JSON.stringify({agendamentos:dados, servicos:servicos});
   document.getElementById('modalArea').value = texto;
-  abrirModal('💾 BACKUP - ' + dados.length + ' agendamentos', 'Seu backup está aqui embaixo! 👇\n\nToca em COPIAR e cola no seu WhatsApp / Notas / Drive. Pra restaurar depois é só colar de volta no Importar.\n\nNão perde mais nada!', true);
-  // Tenta baixar também
-  try{ let blob=new Blob([texto],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='carol-backup.json'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+  abrirModal('BACKUP - ' + dados.length + ' agendamentos', 'Seu backup esta aqui embaixo!\n\nToca em COPIAR e cola no seu WhatsApp / Notas / Drive. Pra restaurar depois e so colar de volta.', true);
+  try{
+    var blob = new Blob([texto], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'carol-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }catch(e){}
 }
-function copiarBackup(){ let el=document.getElementById('modalArea'); el.select(); document.execCommand('copy'); navigator.clipboard.writeText(el.value).then(()=>alert('Copiado! 💖 Agora cola no seu WhatsApp pra guardar!')); }
-function mandarZapBackup(){ let t=document.getElementById('modalArea').value; window.open('https://wa.me/5512978500117?text='+encodeURIComponent('BACKUP CAROL: '+t),'_blank'); }
-function importar(e){ let file=e.target.files[0]; if(!file) return; let r=new FileReader(); r.onload=function(){ try{ let obj=JSON.parse(r.result); let novo=obj.agendamentos||obj; if(confirm('Restaurar '+novo.length+' agendamentos?')){ dados=[...dados,...novo]; if(obj.servicos) servicos=obj.servicos; localStorage.setItem('carol_v1',JSON.stringify(dados)); localStorage.setItem('carol_servicos',JSON.stringify(servicos)); render(); alert('Restaurado! 💖'); } }catch(err){ alert('Arquivo inválido!'); } }; r.readAsText(file); }
+function copiarBackup(){
+  var el = document.getElementById('modalArea');
+  el.select();
+  document.execCommand('copy');
+  alert('Copiado! Agora cola no seu WhatsApp pra guardar!');
+}
+function mandarZapBackup(){
+  var t = document.getElementById('modalArea').value;
+  window.open('https://wa.me/5512978500117?text=' + encodeURIComponent('BACKUP CAROL: ' + t), '_blank');
+}
+function importar(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      var obj = JSON.parse(r.result);
+      var novo = obj.agendamentos || obj;
+      if(confirm('Restaurar ' + novo.length + ' agendamentos?')){
+        for(var i=0;i<novo.length;i++){ dados.push(novo[i]); }
+        if(obj.servicos){ servicos = obj.servicos; }
+        localStorage.setItem('carol_v1', JSON.stringify(dados));
+        localStorage.setItem('carol_servicos', JSON.stringify(servicos));
+        render();
+        alert('Restaurado!');
+      }
+    }catch(err){ alert('Arquivo invalido!'); }
+  };
+  r.readAsText(file);
+}
 render();
 </script>
 </body>
